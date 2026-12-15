@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 672 for cubes: no product of 39 to 44 terms in progression is a cube"
+  description: >-
+    Erdős Problem 672 asks whether the product of k >= 4 terms of an
+    arithmetic progression n, n + d, ..., n + (k - 1)d of positive integers
+    with gcd(n, d) = 1 can be a perfect power. For cubes, Hajdu, Tengely and
+    Tijdeman (2009) showed that it cannot for 3 <= k <= 38. This
+    formalization proves that it cannot for 39 <= k <= 44, both with the
+    product written out and as Erdos672.Erdos672With k 3, the predicate of
+    google-deepmind/formal-conjectures. Each term is a cube times a number
+    whose prime factors are below k; the exponents of those primes mod 3 form
+    a finite array. A sieve with the cubic characters modulo the primes 1873,
+    163, 373, 103, 193, 61 and 67 leaves only arrays in which every small
+    prime is centred at the same term; this finite check is done by the Lean
+    kernel with decide, without native_decide. From such an array, rescaling
+    three terms gives three positive cubes in non-trivial arithmetic
+    progression, which the classical theorem that x^3 + y^3 = 2z^3 has only
+    the solutions x = y = z excludes. That theorem is also proved here, by
+    Euler's descent in the ring of integers of Q(zeta_3).
+  authors:
+    - "Bruce Lee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Bruce Lee"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11D61"]
+
+sources:
+  - title: >-
+      No product of 39 to 44 consecutive terms of a primitive arithmetic
+      progression of positive integers is a cube
+    type: original-proof
+    relationship: other
+    note: >-
+      The proof was found by an automated search and is first presented in
+      this repository. We found no earlier result covering cubes for
+      39 <= k <= 44 in the literature we checked (listed in the project
+      README), but we have not made an exhaustive search, so novelty is not
+      claimed beyond that.
+  - title: "Erdős Problem #672"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/672"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/672"
+    relationship: background
+    note: >-
+      The problem as posed. It is listed as open; this formalization settles
+      only cubes with 39 <= k <= 44.
+    author_endorsement: not-contacted
+  - title: "Cubes in products of terms in arithmetic progression"
+    authors:
+      - "Lajos Hajdu"
+      - "Szabolcs Tengely"
+      - "Robert Tijdeman"
+    type: paper
+    location: "Publicationes Mathematicae Debrecen 74 (2009)"
+    relationship: background
+    note: >-
+      Proves the cube case for 3 <= k <= 38, the best published range for
+      cubes that we know of. The present result extends it to k <= 44.
+    author_endorsement: not-contacted
+  - title: "Perfect powers from products of consecutive terms in arithmetic progression"
+    authors:
+      - "Kálmán Győry"
+      - "Lajos Hajdu"
+      - "Ákos Pintér"
+    type: paper
+    location: "Compositio Mathematica 145 (2009)"
+    relationship: background
+    note: >-
+      Proves the problem for all exponents and 4 <= k <= 34. The automated
+      search cited its method when it proposed the character sieve used here.
+    author_endorsement: not-contacted
+  - title: "Three cubes in arithmetic progression: x^3 + y^3 = 2z^3 has only the solutions x = y = z"
+    authors:
+      - "Leonhard Euler"
+    type: other
+    location: "Classical result, attributed to Euler"
+    relationship: formalizes
+    note: >-
+      Erdos672Proof.threeCubesInAP formalizes this theorem by Euler's descent,
+      using Mathlib's results that the ring of integers of Q(zeta_3) is a
+      principal ideal domain with units ±1, ±zeta, ±zeta^2.
+    author_endorsement: n/a
+  - title: "Winding quotients and some variants of Fermat's Last Theorem"
+    authors:
+      - "Henri Darmon"
+      - "Loïc Merel"
+    type: paper
+    location: "Journal für die reine und angewandte Mathematik 490 (1997)"
+    relationship: background
+    note: >-
+      Proves that x^n + y^n = 2z^n has only trivial solutions for every
+      n >= 3, which generalizes the three-cubes theorem. Not used here.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6f4b4bdab8fdabb19191a8a1648be21b81253b0/FormalConjectures/ErdosProblems/672.lean"
+    relationship: builds-on
+    note: >-
+      The formal statement of Problem 672 (Erdos672.erdos_672, open) and the
+      predicate Erdos672.Erdos672With. That predicate and Set.IsAPOfLengthWith
+      (from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean) are
+      copied verbatim into Erdos672Cubes/Statement.lean. Challenge.lean
+      restates the two definitions, and Comparator checks that they are the
+      same terms. erdos_672_cubes_formal proves Erdos672With k 3 for
+      39 <= k <= 44.
+  - id: "https://github.com/BruceLoveLee000/erdos-lean-proofs/blob/d19ba8158ea451c9a13cbf0fb74d2135c07c18ca/ErdosProofs/Erdos672/Main.lean"
+    relationship: other
+    note: >-
+      The same proof in this repository, built directly against
+      formal-conjectures on Lean v4.33.1. Erdos672Cubes/ is a port of it to
+      Lean v4.35.0 and Mathlib alone; the changes are listed in the docstring
+      of Erdos672Cubes/Main.lean.
+
+status:
+  scope: >-
+    Proves Erdős Problem 672 for cubes and 39 <= k <= 44: for positive n, d
+    with gcd(n, d) = 1, the product of n + i d over i < k is not a cube. It is
+    stated with the product written out (Erdos672Proof.erdos_672_cubes) and as
+    Erdos672.Erdos672With k 3 from formal-conjectures
+    (Erdos672Proof.erdos_672_cubes_formal). The classical theorem that three
+    positive cubes are never in non-trivial arithmetic progression is proved
+    as well (Erdos672Proof.threeCubesInAP). Other lengths and other exponents
+    are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT-6.3-astra"]
+      framework: "an automated proof-search framework"
+      tool_setup: >-
+        The framework ran Codex sessions with GPT-6.3-astra at high reasoning
+        effort, with web access, in one 8-hour run of three rounds. It surveyed
+        the literature, took k = 39 as the first open length for cubes, and set
+        39 <= k <= 44 as a target. An exploratory session found the
+        character-sieve idea; later sessions found the seven auxiliary primes
+        and completed the finite check, checked by the Lean kernel. The
+        three-cubes theorem was left as an open hypothesis.
+      cost:
+        wall_time: "about 8 hours"
+        spend_usd: "not tracked"
+        hardware: "API-only"
+      prompting_notes: "The run targeted Erdős Problem 672; the framework chose the subgoal 39 <= k <= 44 itself."
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        After the run, Claude wrote the proof of the three-cubes theorem
+        (ThreeCubes.lean), following Euler's descent, the final theorems in
+        Main.lean, the comments and the documentation, and ported the
+        development to this Palomar layout (module system, Lean v4.35.0,
+        Mathlib-only Challenge).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    No human wrote the mathematical argument. The sieve proof was found by the
+    automated search; the three-cubes theorem was proved afterwards with
+    Claude; the Lean kernel checked both. The human maintainer directed the
+    work and is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    None known. Erdos672Proof.erdos_672_cubes_formal uses the
+    formal-conjectures predicate Erdos672With unchanged: Challenge.lean
+    restates its two definitions in the same source form, and Comparator
+    checks that the restated definitions are the same terms as the copies
+    used by the proof.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the mathematical argument. Correctness rests on the
+    Lean kernel and the independent kernels run by Comparator. The alignment of
+    the statements with formal-conjectures was checked mechanically: under
+    pp.all, Set.IsAPOfLengthWith, Erdos672.Erdos672With,
+    Erdos672Proof.ThreeCubesInAP and the three theorem statements in
+    Challenge.lean print identically to those of the original development
+    built against formal-conjectures at commit
+    c6f4b4bdab8fdabb19191a8a1648be21b81253b0.
+
+alignment:
+  namespace: "Erdos672Proof"
+  statements:
+    - source: "Erdős Problem 672 for cubes, 39 <= k <= 44, with the product written out"
+      lean: "Erdos672Proof.erdos_672_cubes"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For 39 <= k <= 44, n, d > 0 and gcd(n, d) = 1, the product of
+        n + i d over i < k is not q^3 for any q.
+    - source: "Erdos672.Erdos672With k 3 (formal-conjectures) for 39 <= k <= 44"
+      lean: "Erdos672Proof.erdos_672_cubes_formal"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Erdos672With k 3 for each k with 39 <= k <= 44. formal-conjectures
+        conjectures Erdos672With k l for all k >= 4 and l > 1
+        (Erdos672.erdos_672, open).
+    - source: "Three cubes in arithmetic progression (Euler)"
+      lean: "Erdos672Proof.threeCubesInAP"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For x, y > 0, the numbers x, x + y, x + 2y are not all cubes. The
+        proofs of the two statements above use it.
+
+acknowledgements: >-
+  Mathlib. The definitions in Erdos672Cubes/Statement.lean are copied from
+  google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors).
