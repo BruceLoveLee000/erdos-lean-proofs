@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.CubeChar
+module
+
+public import ErdosProofs.Erdos672.CubeChar
+
+@[expose] public section
 /-! Synchronization extends across an isolated prime column. -/
 open Finset
 namespace APSieve

@@ -2,8 +2,12 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.CubeMasks
-import ErdosProofs.Erdos672.Join
+module
+
+public import ErdosProofs.Erdos672.CubeMasks
+public import ErdosProofs.Erdos672.Join
+
+@[expose] public section
 
 /-! # Soundness of the parallel discrepancy test for `CubeScan.Project 1873 114` -/
 namespace Cube1873

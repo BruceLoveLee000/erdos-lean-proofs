@@ -2,8 +2,12 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.SumCheck
-import ErdosProofs.Erdos672.Finish
+module
+
+public import ErdosProofs.Erdos672.SumCheck
+public import ErdosProofs.Erdos672.Finish
+
+@[expose] public section
 /-! Soundness of the successive interval filters for the five-column equation. -/
 namespace Joined
 open Cube1873 CubeScan APSieve

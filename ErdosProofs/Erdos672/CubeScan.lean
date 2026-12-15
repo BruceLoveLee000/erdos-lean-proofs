@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Cover
+module
+
+public import ErdosProofs.Erdos672.Cover
+
+@[expose] public section
 /-! Off-puncture cubic shifts have distance at least three on one of two short intervals. -/
 namespace CubeScan
 

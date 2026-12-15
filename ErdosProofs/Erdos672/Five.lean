@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.FiveScan
+module
+
+public import ErdosProofs.Erdos672.FiveScan
+
+@[expose] public section
 /-! The third whole-word projection removes exceptions and synchronizes 5. -/
 namespace CubeScan
 open APSieve Finset

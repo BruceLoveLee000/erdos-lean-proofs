@@ -25,8 +25,9 @@ prints them.
 
 ## Palomar projects
 
-[`palomar/erdos881-k2`](palomar/erdos881-k2) and [`palomar/erdos1139`](palomar/erdos1139) are
-self-contained copies of the Problem 881 and Problem 1139 proofs in the layout of the
+[`palomar/erdos881-k2`](palomar/erdos881-k2), [`palomar/erdos672-cubes`](palomar/erdos672-cubes)
+and [`palomar/erdos1139`](palomar/erdos1139) are self-contained copies of the Problem 881,
+Problem 672 (cubes) and Problem 1139 proofs in the layout of the
 [Palomar registry](https://palomar-registry.org): a Mathlib-only `Challenge.lean`, a
 `Solution.lean`, a Comparator configuration and a `formalization.yaml`. Each builds on a newer
 Lean toolchain than the rest of the repository, so it has its own `lean-toolchain` and Lake files;

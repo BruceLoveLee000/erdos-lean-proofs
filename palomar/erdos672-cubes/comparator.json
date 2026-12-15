@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos672Proof.erdos_672_cubes",
+    "Erdos672Proof.erdos_672_cubes_formal",
+    "Erdos672Proof.threeCubesInAP"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

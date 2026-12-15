@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Cube1873
+module
+
+public import ErdosProofs.Erdos672.Cube1873
+
+@[expose] public section
 /-! A finite disagreement test for 52 shortlisted shifts. -/
 namespace Joined
 open CubeScan Cube1873

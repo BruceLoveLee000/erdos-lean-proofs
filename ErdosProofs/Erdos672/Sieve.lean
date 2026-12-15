@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import FormalConjectures.ErdosProblems.«672»
+module
+
+public import FormalConjectures.ErdosProblems.«672»
+
+@[expose] public section
 
 /-! # Finite column constraints for primitive products in progression -/
 

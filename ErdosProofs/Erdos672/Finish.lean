@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.FinishCheck
+module
+
+public import ErdosProofs.Erdos672.FinishCheck
+
+@[expose] public section
 /-! Soundness of the sparse residual test, without enumerating the 19-column. -/
 namespace Joined
 open Finset APSieve CubeScan Cube1873

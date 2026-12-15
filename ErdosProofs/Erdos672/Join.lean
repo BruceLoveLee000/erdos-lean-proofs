@@ -2,8 +2,12 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Five
-import ErdosProofs.Erdos672.Center
+module
+
+public import ErdosProofs.Erdos672.Five
+public import ErdosProofs.Erdos672.Center
+
+@[expose] public section
 /-! Sparse formulas for the remaining cubic tests. -/
 open Finset APSieve
 namespace CubeScan

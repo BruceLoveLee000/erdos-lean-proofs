@@ -2,9 +2,13 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import FormalConjectures.ErdosProblems.«672»
-import ErdosProofs.Erdos672.Sum
-import ErdosProofs.Erdos672.ThreeCubes
+module
+
+public import FormalConjectures.ErdosProblems.«672»
+public import ErdosProofs.Erdos672.Sum
+public import ErdosProofs.Erdos672.ThreeCubes
+
+@[expose] public section
 
 /-!
 # Erdős Problem 672 for cubes, `39 ≤ k ≤ 44`

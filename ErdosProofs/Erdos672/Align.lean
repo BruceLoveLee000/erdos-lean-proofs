@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.AlignCheck
+module
+
+public import ErdosProofs.Erdos672.AlignCheck
+
+@[expose] public section
 /-! A short middle interval suffices to align the two shifts. -/
 namespace Joined
 open APSieve CubeScan Cube1873

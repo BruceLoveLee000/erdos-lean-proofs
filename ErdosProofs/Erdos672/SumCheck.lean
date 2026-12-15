@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.FinishCheck
+module
+
+public import ErdosProofs.Erdos672.FinishCheck
+
+@[expose] public section
 /-! Classify five columns by the sum of the two aligned projections. -/
 namespace Joined
 open CubeScan Cube1873
