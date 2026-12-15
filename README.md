@@ -9,7 +9,7 @@ gives the statement, what is proved, the idea of the proof, and how the proof wa
 | Problem | Directory | Proved | Status of the problem |
 | --- | --- | --- | --- |
 | [881](https://www.erdosproblems.com/881) | [`ErdosProofs/Erdos881`](ErdosProofs/Erdos881) | the case `k = 2`, and a 1980 question of Erdős and Nathanson | open for `k ≥ 3` |
-| [672](https://www.erdosproblems.com/672) | [`ErdosProofs/Erdos672`](ErdosProofs/Erdos672) | cubes for `39 ≤ k ≤ 44`, assuming the classical theorem that three cubes are never in non-trivial arithmetic progression | open; cubes were known for `k ≤ 38` |
+| [672](https://www.erdosproblems.com/672) | [`ErdosProofs/Erdos672`](ErdosProofs/Erdos672) | cubes for `39 ≤ k ≤ 44` (including the classical theorem that three cubes are never in non-trivial arithmetic progression) | open; cubes were known for `k ≤ 38` |
 | [1139](https://www.erdosproblems.com/1139) | [`ErdosProofs/Erdos1139`](ErdosProofs/Erdos1139) | the statement: gaps between integers with at most two prime factors are unbounded relative to `log k` | listed as open; a different, unformalized proof was claimed on the forum in June 2026 |
 
 ## Build

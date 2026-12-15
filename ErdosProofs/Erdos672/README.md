@@ -4,19 +4,20 @@
 positive integers `n, n + d, …, n + (k − 1)d` of length `k ≥ 4`, with `gcd(n, d) = 1`, be a
 perfect power? Erdős believed not.
 
-[`Main.lean`](Main.lean) proves that such a product is never a cube when `39 ≤ k ≤ 44`, assuming
-one classical theorem:
+[`Main.lean`](Main.lean) proves that such a product is never a cube when `39 ≤ k ≤ 44`:
 
 | Theorem | Statement |
 | --- | --- |
-| `Erdos672Proof.cubes_39_44` | For `39 ≤ k ≤ 44`, `n, d > 0` and `gcd(n, d) = 1`, `∏_{i<k} (n + i d) ≠ q³`. |
-| `Erdos672Proof.erdos_672_cubes_39_44` | `Erdos672.Erdos672With k 3` for `39 ≤ k ≤ 44`, the predicate of formal-conjectures. |
+| `Erdos672Proof.erdos_672_cubes` | For `39 ≤ k ≤ 44`, `n, d > 0` and `gcd(n, d) = 1`, `∏_{i<k} (n + i d) ≠ q³`. |
+| `Erdos672Proof.erdos_672_cubes_formal` | `Erdos672.Erdos672With k 3` for `39 ≤ k ≤ 44`, the predicate of formal-conjectures. |
+| `Erdos672Proof.threeCubesInAP` | For `x, y > 0`, the numbers `x`, `x + y`, `x + 2y` are not all cubes. |
 
-Both take the hypothesis `ThreeCubesInAP`: for `x, y > 0`, the numbers `x`, `x + y`, `x + 2y` are
-not all cubes. Equivalently, `a³ + c³ = 2b³` has no solution in positive integers with `a < b < c`.
-This is a classical theorem (Euler; Darmon and Merel proved `xⁿ + yⁿ = 2zⁿ` has only trivial
-solutions for every `n ≥ 3`). It is not proved here; it is the only thing assumed. Lean checks
-everything else.
+The proof uses one classical theorem, `ThreeCubesInAP`: three positive cubes are never in
+non-trivial arithmetic progression, that is, `a³ + c³ = 2b³` has no solution in positive integers
+with `a < b < c` (Euler; Darmon and Merel proved `xⁿ + yⁿ = 2zⁿ` has only trivial solutions for
+every `n ≥ 3`). [`ThreeCubes.lean`](ThreeCubes.lean) proves it as `threeCubesInAP`, so the result
+is unconditional. `Main.lean` also keeps the earlier conditional forms, `cubes_39_44` and
+`erdos_672_cubes_39_44`, which take `ThreeCubesInAP` as a hypothesis.
 
 ## Prior work
 
@@ -56,6 +57,16 @@ The files build on each other from [`Sieve.lean`](Sieve.lean) to [`Sum.lean`](Su
 4. **Three cubes** (`Cert.obstruct`, `puncture_cert`, `zero_cert`). From a synchronized array,
    three terms can be rescaled into three cubes in arithmetic progression, which `ThreeCubesInAP`
    excludes.
+5. **No three cubes in progression** ([`ThreeCubes.lean`](ThreeCubes.lean)). This is Euler's
+   descent. Let `x³ + y³ = 2z³` with `x, y` coprime and `x ≠ ±y`. Put `x = u + v`, `y = u − v`,
+   so `u(u² + 3v²) = z³`. The key lemma: if `u² + 3v² = q³` with `gcd(u, 3v) = 1` and `u + v`
+   odd, then `u + v√−3 = (s + t√−3)³` for integers `s, t`. It is proved in `ℤ[ζ₃]`, the ring of
+   integers of `ℚ(ζ₃)`, using Mathlib's results that this ring is a principal ideal domain and
+   that its units are `±1, ±ζ₃, ±ζ₃²`; a parity argument excludes the units other than `±1`. If
+   `3 ∤ u`, then `u = s(s − 3t)(s + 3t)` is a cube with coprime factors, so the three factors are
+   cubes `α³, β³, γ³` with `β³ + γ³ = 2α³`. If `u = 3w`, the lemma applied to `v² + 3w²` gives
+   `w = 3t(s − t)(s + t)` and in the same way a solution `γ³ + (−β)³ = 2α³`. In both cases
+   `0 < |α| < |z|`, so by induction on `|z|` there is no solution with `x ≠ ±y`.
 
 The same reduction works for any exponent `l` with the classical theorem for `l`-th powers. The
 open part is step 3: a set of auxiliary primes that passes the finite check for every `(k, l)`.
@@ -70,8 +81,8 @@ lake exe cache get
 lake build ErdosProofs.Erdos672.Axioms
 ```
 
-The build prints the axioms of both theorems. Each lists only `propext`, `Classical.choice` and
-`Quot.sound`.
+The build prints the axioms of the theorems above. Each lists only `propext`, `Classical.choice`
+and `Quot.sound`.
 
 ## How this proof was found
 
@@ -84,9 +95,10 @@ GPT-6.3-astra at high reasoning effort, with web access, for one 8-hour run of t
 - **The proof.** The character-sieve idea came from an exploratory session in the first round,
   which cited the method of Győry, Hajdu and Pintér. Later rounds continued from that session's
   Lean files, found the seven primes, and completed the finite check.
-- **What was not done.** The framework stated the theorem on three cubes as an open goal but did
-  not prove it.
+- **The three-cubes theorem.** The framework stated the theorem on three cubes as an open goal
+  but did not prove it. Its proof, `ThreeCubes.lean`, was written afterwards with Claude
+  (Anthropic), following Euler's descent.
 
-The Lean code in this directory is the run's, with module names changed. The theorems in
-`Main.lean`, the comments there and this README were written with Claude (Anthropic). No human
-wrote the mathematical argument.
+The Lean code in this directory is the run's, with module names changed, except
+`ThreeCubes.lean`. `ThreeCubes.lean`, the theorems in `Main.lean`, the comments there and this
+README were written with Claude (Anthropic). No human wrote the mathematical argument.
