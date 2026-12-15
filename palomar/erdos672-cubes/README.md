@@ -54,7 +54,7 @@ original development built against formal-conjectures.
 
 ## The port
 
-The files in `Erdos672Cubes/` are those of `ErdosProofs/Erdos672`, made into modules, with
+The files in `Erdos672Cubes/` are those of `ErdosProofs/Erdos672`, with
 formal-conjectures replaced by `Erdos672Cubes/Statement.lean`. Two `norm_num` calls exclude a
 Mathlib simp lemma that is new on this toolchain, and deprecated lemma names are replaced; the
 changes are listed in the docstring of `Erdos672Cubes/Main.lean`. Every `decide +kernel` check is

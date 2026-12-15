@@ -1,3 +1,5 @@
+module
+
 import ErdosProofs.Erdos672.Main
 
 /-!

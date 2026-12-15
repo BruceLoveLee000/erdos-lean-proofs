@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.CubeExtend
+module
+
+public import ErdosProofs.Erdos672.CubeExtend
+
+@[expose] public section
 /-! Cubic synchronization in lengths 39 through 44. -/
 open APSieve Finset
 namespace CubeScan

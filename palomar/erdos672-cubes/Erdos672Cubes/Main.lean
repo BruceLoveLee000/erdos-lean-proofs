@@ -39,8 +39,6 @@ The files in `Erdos672Cubes/` are `ErdosProofs/Erdos672/` from the root of this 
 builds against formal-conjectures on Lean v4.33.1, ported to Lean v4.35.0 and Mathlib alone. The
 changes are:
 
-* Every file is a module (`module`, `public import`, `@[expose] public section`), so that the
-  definitions checked by `decide +kernel` stay unfoldable in the files that import them.
 * `Sieve.lean` imports `Mathlib` instead of `FormalConjectures.ErdosProblems.«672»`, and this file
   imports the definitions `Set.IsAPOfLengthWith` and `Erdos672.Erdos672With` from
   `Erdos672Cubes.Statement`, which copies them verbatim from formal-conjectures.

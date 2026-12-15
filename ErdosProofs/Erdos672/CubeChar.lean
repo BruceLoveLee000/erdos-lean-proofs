@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.CubeScan
+module
+
+public import ErdosProofs.Erdos672.CubeScan
+
+@[expose] public section
 /-! Character tests for cubic columns. -/
 open Finset APSieve
 namespace CubeScan

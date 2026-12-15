@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.CubeStage
+module
+
+public import ErdosProofs.Erdos672.CubeStage
+
+@[expose] public section
 /-! The 373 test sees 5 but not 7 or 41. Test shifts off rows 1 and 42. -/
 namespace CubeScan
 

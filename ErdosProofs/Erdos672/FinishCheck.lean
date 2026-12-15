@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Align
+module
+
+public import ErdosProofs.Erdos672.Align
+
+@[expose] public section
 /-! Last projection: the inferred 19-column has at most one residue class of support. -/
 namespace Joined
 open Cube1873 CubeScan

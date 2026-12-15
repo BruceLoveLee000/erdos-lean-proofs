@@ -2,9 +2,13 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Three
-import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
-import Mathlib.RingTheory.Int.Basic
+module
+
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Three
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+public import Mathlib.RingTheory.Int.Basic
+
+@[expose] public section
 
 /-!
 # Three cubes in arithmetic progression

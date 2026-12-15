@@ -85,9 +85,10 @@ sources:
       - "Leonhard Euler"
     type: other
     location: "Classical result, attributed to Euler"
-    relationship: formalizes
+    relationship: background
     note: >-
-      Erdos672Proof.threeCubesInAP formalizes this theorem by Euler's descent,
+      A classical lemma used in the final step. Erdos672Proof.threeCubesInAP
+      proves it in Lean along Euler's descent,
       using Mathlib's results that the ring of integers of Q(zeta_3) is a
       principal ideal domain with units ±1, ±zeta, ±zeta^2.
     author_endorsement: n/a

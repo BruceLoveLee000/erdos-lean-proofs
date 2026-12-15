@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Sieve
+module
+
+public import ErdosProofs.Erdos672.Sieve
+
+@[expose] public section
 
 /-! Bit-parallel middle rows of the 1873 cube test. Bit z represents a possible shift;
 bit 1873 represents the constant case. -/

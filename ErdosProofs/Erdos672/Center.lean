@@ -2,7 +2,11 @@
 Copyright 2026 Bruce Lee.
 Released under the Apache License, Version 2.0.
 -/
-import ErdosProofs.Erdos672.Sieve
+module
+
+public import ErdosProofs.Erdos672.Sieve
+
+@[expose] public section
 
 /-! Exact center recovery and the two-site form of large cubic columns. -/
 open Finset
